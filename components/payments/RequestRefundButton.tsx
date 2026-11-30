@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Undo2 } from "lucide-react";
 import { RequestRefundDialog } from "./RequestRefundDialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -23,10 +23,12 @@ export function RequestRefundButton({
     <>
       <Button
         type="button"
-        variant="outline"
         size="sm"
         className={cn(
-          "h-8 gap-1.5 border-amber-500/30 px-2.5 text-amber-800 hover:bg-amber-500/10 hover:text-amber-900 dark:text-amber-200 dark:hover:text-amber-100",
+          "h-8 gap-1.5 border-0 bg-rose-600 px-3.5 font-medium text-white shadow-sm shadow-rose-600/25",
+          "hover:bg-rose-700 hover:text-white",
+          "focus-visible:border-rose-600 focus-visible:ring-rose-600/30",
+          "dark:bg-rose-600 dark:hover:bg-rose-500",
           className,
         )}
         onClick={(event) => {
@@ -35,7 +37,7 @@ export function RequestRefundButton({
           setOpen(true);
         }}
       >
-        <RotateCcw className="size-3.5" aria-hidden />
+        <Undo2 className="size-3.5" aria-hidden />
         Request refund
       </Button>
       <RequestRefundDialog

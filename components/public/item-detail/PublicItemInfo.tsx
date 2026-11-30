@@ -17,6 +17,7 @@ import { TruncatedText } from "@/components/ui/TruncatedText";
 import { AuctionStatus } from "@/enums/auctionStatus";
 import { BidStatus } from "@/enums/bidStatus";
 import { getItemConditionBadgeClass } from "@/enums/itemCondition";
+import { DeliveryStatus } from "@/enums/deliveryStatus";
 import { PaymentStatus } from "@/enums/paymentStatus";
 import { UserRole } from "@/enums/userRole";
 import {
@@ -74,12 +75,20 @@ export function PublicItemInfo({
     (isWinner || isSeller) && isAuctionOver,
   );
   const payment = fetchedPayment ?? item.payment ?? null;
-  const isPaid = payment?.status?.toUpperCase() === PaymentStatus.COMPLETED;
-  const showPayNow = isWinner && isAuctionOver && !isPaid;
+  const paymentStatus = payment?.status?.toUpperCase() ?? null;
+  const isPaid = paymentStatus === PaymentStatus.COMPLETED;
+  const isRefunded =
+    paymentStatus === PaymentStatus.REFUNDED ||
+    payment?.deliveryStatus?.toUpperCase() === DeliveryStatus.REFUNDED;
+  const showPayNow = isWinner && isAuctionOver && !isPaid && !isRefunded;
   const deliveryLabel = getDeliveryStatusLabel(payment?.deliveryStatus);
-  const showSellerShipping = isSeller && isAuctionOver && isPaid && payment;
+  const showSellerShipping =
+    isSeller && isAuctionOver && (isPaid || isRefunded) && payment;
   const showBuyerDelivery =
-    isWinner && isAuctionOver && isPaid && Boolean(deliveryLabel);
+    isWinner &&
+    isAuctionOver &&
+    (isPaid || isRefunded) &&
+    Boolean(deliveryLabel);
 
   function handleLoginToBid() {
     router.push(`/login?next=${encodeURIComponent(`/items/${itemId}`)}`);
@@ -243,8 +252,10 @@ export function PublicItemInfo({
                         {formatMoney(item.currentBid)}
                       </span>
                     ) : null}
-                    <span>{isPaid ? "Paid" : "Payment due"}</span>
-                    {isPaid && deliveryLabel ? (
+                    <span>
+                      {isRefunded ? "Refunded" : isPaid ? "Paid" : "Payment due"}
+                    </span>
+                    {(isPaid || isRefunded) && deliveryLabel ? (
                       <span
                         className={cn(
                           "rounded-md px-1.5 py-0.5 text-[10px] font-semibold",
@@ -258,7 +269,7 @@ export function PublicItemInfo({
                 </div>
               </div>
 
-              {isPaid ? (
+              {isPaid || isRefunded ? (
                 <Button
                   type="button"
                   size="sm"

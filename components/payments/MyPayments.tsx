@@ -59,11 +59,19 @@ export function MyPayments() {
     const isShipped = deliveryStatus === DeliveryStatus.SHIPPED;
     const isAwaitingShipment =
       deliveryStatus === DeliveryStatus.AWAITING_SHIPMENT;
-    const canRequestRefund = !isUnpaid && payment.refundable === true;
+    const isRefunded = deliveryStatus === DeliveryStatus.REFUNDED;
+    const canRequestRefund =
+      !isUnpaid &&
+      !isRefunded &&
+      !payment.refundRequestedAt &&
+      isAwaitingShipment &&
+      payment.refundable !== false;
 
     let tone: MoneyListItem["tone"] = "emerald";
     if (isUnpaid) {
       tone = deadlineTone === "overdue" ? "destructive" : "amber";
+    } else if (isRefunded) {
+      tone = "destructive";
     } else if (isAwaitingShipment || isShipped) {
       tone = "amber";
     }
@@ -111,7 +119,11 @@ export function MyPayments() {
               </span>
             </p>
           ) : null}
-          {!isUnpaid && payment.refundRequestedAt ? (
+          {!isUnpaid && isRefunded ? (
+            <p className="mt-2 w-full rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-2 text-[11px] font-semibold leading-snug text-rose-900 dark:text-rose-200">
+              This payment was refunded.
+            </p>
+          ) : !isUnpaid && payment.refundRequestedAt ? (
             <div className="mt-2 w-full rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-amber-900 dark:text-amber-200">
               <p className="text-[11px] font-semibold leading-snug">
                 Refund requested — waiting for admin review.

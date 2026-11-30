@@ -22,14 +22,16 @@ export function getPaymentsByTab(
   tab: PaymentTab,
   dateRange: DateRangePreset = "all",
 ) {
-  const status =
-    tab === "unpaid" ? PaymentStatus.PENDING : PaymentStatus.COMPLETED;
+  return payments.filter((payment) => {
+    const status = payment.status.toUpperCase();
+    const matchesTab =
+      tab === "unpaid"
+        ? status === PaymentStatus.PENDING
+        : status === PaymentStatus.COMPLETED ||
+          status === PaymentStatus.REFUNDED;
 
-  return payments.filter(
-    (payment) =>
-      payment.status === status &&
-      isWithinDateRange(paymentDate(payment), dateRange),
-  );
+    return matchesTab && isWithinDateRange(paymentDate(payment), dateRange);
+  });
 }
 
 export function getPaymentTabEmptyMessage(tab: PaymentTab) {
