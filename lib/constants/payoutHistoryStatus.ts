@@ -43,7 +43,8 @@ export function getPayoutHistoryStatusClass(payout: PayoutHistoryFields) {
   if (
     label === getDeliveryStatusLabel(DeliveryStatus.AWAITING_SHIPMENT) ||
     label === getDeliveryStatusLabel(DeliveryStatus.SHIPPED) ||
-    label === getDeliveryStatusLabel(DeliveryStatus.DELIVERED)
+    label === getDeliveryStatusLabel(DeliveryStatus.DELIVERED) ||
+    label === getDeliveryStatusLabel(DeliveryStatus.REFUNDED)
   ) {
     return getDeliveryStatusClass(payout.deliveryStatus);
   }
