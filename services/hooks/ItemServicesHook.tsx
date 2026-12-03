@@ -43,11 +43,10 @@ export function useItem(auctionId: string | null, itemId: string | null) {
   });
 }
 
-export function usePublicItems(options?: { refetchInterval?: number | false }) {
+export function usePublicItems() {
   return useQuery({
     queryKey: [CacheKeys.PUBLIC_ITEMS],
     queryFn: getPublicItems,
-    refetchInterval: options?.refetchInterval,
   });
 }
 

@@ -62,9 +62,7 @@ function ItemCard({ item }: { item: PublicItem }) {
 }
 
 export function PublicActiveItems() {
-  const { data: items = [], isPending, isError, error } = usePublicItems({
-    refetchInterval: 15_000,
-  });
+  const { data: items = [], isPending, isError, error } = usePublicItems();
   useAuctionStatusSocket(items.map((item) => item.auction.id));
   const { data: categoriesData } = useCategories();
   const categories = categoriesData?.data ?? [];
