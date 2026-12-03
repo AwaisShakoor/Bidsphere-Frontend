@@ -13,10 +13,14 @@ import { UserRole } from "@/enums/userRole";
 import { getAuthRedirectPath } from "@/lib/auth/routes";
 import { useMe } from "@/services/hooks/AuthServicesHook";
 import { usePublicItem } from "@/services/hooks/ItemServicesHook";
+import { useAuctionStatusSocket } from "@/services/hooks/useAuctionStatusSocket";
+import { useItemBidSocket } from "@/services/hooks/useItemBidSocket";
 
 export function PublicItemDetail({ itemId }: { itemId: string }) {
+  useItemBidSocket(itemId);
   const { data: meData, isPending: isMePending } = useMe();
   const { data: item, isPending, isError, error } = usePublicItem(itemId);
+  useAuctionStatusSocket(item?.auction?.id ? [item.auction.id] : []);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const user = meData?.user;
   const backHref = user ? getAuthRedirectPath(user.role) : "/";

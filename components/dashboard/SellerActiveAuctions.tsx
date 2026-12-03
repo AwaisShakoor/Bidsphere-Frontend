@@ -16,6 +16,7 @@ import { getPrimaryImage } from "@/lib/getPrimaryImage";
 import { useAuctions } from "@/services/hooks/AuctionServicesHook";
 import { useCategories } from "@/services/hooks/CategoryServicesHook";
 import { useItems } from "@/services/hooks/ItemServicesHook";
+import { useAuctionStatusSocket } from "@/services/hooks/useAuctionStatusSocket";
 import type { Auction } from "@/services/types/AuctionServicesTypes";
 
 function ActiveAuctionCard({
@@ -72,6 +73,15 @@ export function SellerActiveAuctions() {
   const activeAuctions = auctions.filter(
     (auction) => auction.status?.toUpperCase() === AuctionStatus.LIVE,
   );
+  const watchIds = auctions
+    .filter((auction) => {
+      const status = auction.status?.toUpperCase();
+      return (
+        status === AuctionStatus.LIVE || status === AuctionStatus.SCHEDULED
+      );
+    })
+    .map((auction) => auction.id);
+  useAuctionStatusSocket(watchIds);
   const filtered = activeAuctions.filter((auction) => {
     if (!q) return true;
     return (
