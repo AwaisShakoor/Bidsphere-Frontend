@@ -10,12 +10,14 @@ import {
   useMarkNotificationAsRead,
   useMyNotifications,
 } from "@/services/hooks/NotificationServicesHook";
+import { useNotificationSocket } from "@/services/hooks/useNotificationSocket";
 
 type NotificationBellProps = {
   enabled?: boolean;
 };
 
 export function NotificationBell({ enabled = true }: NotificationBellProps) {
+  useNotificationSocket(enabled);
   const {
     data: notifications = [],
     isPending,
