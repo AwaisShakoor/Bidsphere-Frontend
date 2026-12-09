@@ -228,6 +228,14 @@ export function AdminAuctionDetail({
               value={formatDate(auction.createdAt)}
             />
           </div>
+
+          {auction.status === AuctionStatus.REJECTED &&
+          auction.rejectionReason ? (
+            <p className="border-t border-destructive/15 bg-destructive/5 px-4 py-2.5 text-sm text-destructive sm:px-5">
+              <span className="font-medium">Rejection reason: </span>
+              {auction.rejectionReason}
+            </p>
+          ) : null}
         </div>
       </section>
 

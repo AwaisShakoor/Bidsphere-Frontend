@@ -12,6 +12,7 @@ import { formatDate, formatMoney, formatSnakeCase } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useCategories } from "@/services/hooks/CategoryServicesHook";
 import { usePublicItems } from "@/services/hooks/ItemServicesHook";
+import { useAuctionStatusSocket } from "@/services/hooks/useAuctionStatusSocket";
 import type { PublicItem } from "@/services/types/ItemsServicesTypes";
 
 function ItemCard({ item }: { item: PublicItem }) {
@@ -62,6 +63,7 @@ function ItemCard({ item }: { item: PublicItem }) {
 
 export function PublicActiveItems() {
   const { data: items = [], isPending, isError, error } = usePublicItems();
+  useAuctionStatusSocket(items.map((item) => item.auction.id));
   const { data: categoriesData } = useCategories();
   const categories = categoriesData?.data ?? [];
   const [search, setSearch] = useState("");
