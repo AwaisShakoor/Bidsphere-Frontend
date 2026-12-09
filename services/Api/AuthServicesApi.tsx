@@ -17,6 +17,8 @@ import type {
   VerifyResetOtpResponse,
   ResetPasswordRequest,
   ResetPasswordResponse,
+  UpdateRoleRequest,
+  UpdateRoleResponse,
 } from "@/services/types/AuthServicesTypes";
 
 export async function loginUser(body: LoginRequest) {
@@ -121,6 +123,15 @@ export async function getMe() {
     return data;
   } catch (error) {
     throw new Error(getErrorMessage(error) || "Failed to load your account");
+  }
+}
+
+export async function updateMyRole(body: UpdateRoleRequest) {
+  try {
+    const { data } = await api.patch<UpdateRoleResponse>("/api/me/role", body);
+    return data;
+  } catch (error) {
+    throw new Error(getErrorMessage(error) || "Failed to switch role");
   }
 }
 

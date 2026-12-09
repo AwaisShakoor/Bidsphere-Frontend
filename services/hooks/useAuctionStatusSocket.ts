@@ -8,13 +8,11 @@ import {
   type AuctionStatusPayload,
 } from "@/services/socket/socketClient";
 
-export function useAuctionStatusSocket(auctionIds: string[]) {
+export function useAuctionStatusSocket(auctionIds: string[] = []) {
   const idsKey = [...new Set(auctionIds.filter(Boolean))].sort().join(",");
 
   useEffect(() => {
     const ids = idsKey ? idsKey.split(",") : [];
-    if (ids.length === 0) return;
-
     const socket = getSocket();
 
     const onAuctionStatus = (payload: AuctionStatusPayload) => {

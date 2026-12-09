@@ -16,6 +16,7 @@ import {
   registerUser,
   resendVerificationOtp,
   resetPassword,
+  updateMyRole,
   verifyEmail,
   verifyResetOtp,
 } from "@/services/Api/AuthServicesApi";
@@ -25,6 +26,7 @@ import type {
   RegisterRequest,
   ResendVerificationOtpRequest,
   ResetPasswordRequest,
+  UpdateRoleRequest,
   VerifyEmailRequest,
   VerifyResetOtpRequest,
 } from "@/services/types/AuthServicesTypes";
@@ -127,6 +129,25 @@ export function useLogout() {
       clearSessionActivity();
       queryClient.removeQueries({ queryKey: [CacheKeys.ME] });
       queryClient.removeQueries({ queryKey: [CacheKeys.MY_NOTIFICATIONS] });
+    },
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+}
+
+export function useUpdateMyRole() {
+  return useMutation({
+    mutationFn: (body: UpdateRoleRequest) => updateMyRole(body),
+    onSuccess: (data) => {
+      toast.success(data.message || "Role updated");
+      queryClient.setQueryData([CacheKeys.ME], data);
+      queryClient.invalidateQueries({ queryKey: [CacheKeys.AUCTIONS] });
+      queryClient.invalidateQueries({ queryKey: [CacheKeys.MY_BIDS] });
+      queryClient.invalidateQueries({ queryKey: [CacheKeys.MY_PAYMENTS] });
+      queryClient.invalidateQueries({ queryKey: [CacheKeys.MY_PAYOUTS] });
+      queryClient.invalidateQueries({ queryKey: [CacheKeys.PUBLIC_ITEMS] });
+      queryClient.invalidateQueries({ queryKey: [CacheKeys.STRIPE_STATUS] });
     },
     onError: (error) => {
       toast.error(error.message);
