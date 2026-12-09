@@ -16,10 +16,25 @@ export function useNotificationSocket(enabled: boolean) {
     const socket = getSocket();
 
     const onNotificationNew = (payload: NotificationNewPayload) => {
-      toast(payload.title);
+      toast.success(payload.title);
       queryClient.invalidateQueries({
         queryKey: [CacheKeys.MY_NOTIFICATIONS],
       });
+
+      if (payload.type?.toUpperCase() === "AUCTION_WON") {
+        queryClient.invalidateQueries({
+          queryKey: [CacheKeys.MY_PAYMENTS],
+        });
+        queryClient.invalidateQueries({ queryKey: [CacheKeys.MY_BIDS] });
+        if (payload.itemId) {
+          queryClient.invalidateQueries({
+            queryKey: [CacheKeys.ITEM_PAYMENT, payload.itemId],
+          });
+          queryClient.invalidateQueries({
+            queryKey: [CacheKeys.PUBLIC_ITEM, payload.itemId],
+          });
+        }
+      }
     };
 
     socket.on("notification:new", onNotificationNew);
