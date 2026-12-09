@@ -16,7 +16,10 @@ export function useNotificationSocket(enabled: boolean) {
     const socket = getSocket();
 
     const onNotificationNew = (payload: NotificationNewPayload) => {
-      toast.success(payload.title);
+      if (!/ending soon/i.test(payload.title)) {
+        toast.success(payload.title);
+      }
+
       queryClient.invalidateQueries({
         queryKey: [CacheKeys.MY_NOTIFICATIONS],
       });

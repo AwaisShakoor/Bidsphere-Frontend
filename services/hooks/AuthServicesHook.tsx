@@ -35,6 +35,7 @@ export function useLogin() {
     onSuccess: (data) => {
       toast.success(data.message);
       touchSessionActivity();
+      queryClient.clear();
       queryClient.invalidateQueries({ queryKey: [CacheKeys.ME] });
     },
     onError: (error) => {
@@ -61,6 +62,7 @@ export function useVerifyEmail() {
     onSuccess: (data) => {
       toast.success(data.message || "Email verified successfully!");
       touchSessionActivity();
+      queryClient.clear();
       queryClient.invalidateQueries({ queryKey: [CacheKeys.ME] });
     },
     onError: (error) => {
@@ -125,8 +127,7 @@ export function useLogout() {
     onSuccess: (data) => {
       toast.success(data.message || "Logged out successfully!");
       clearSessionActivity();
-      queryClient.removeQueries({ queryKey: [CacheKeys.ME] });
-      queryClient.removeQueries({ queryKey: [CacheKeys.MY_NOTIFICATIONS] });
+      queryClient.clear();
     },
     onError: (error) => {
       toast.error(error.message);
