@@ -69,12 +69,20 @@ export function PublicItemInfo({
     auctionStatus === AuctionStatus.ENDED ||
     auctionStatus === AuctionStatus.COMPLETED;
   const isWinner = Boolean(userId && item.winnerId === userId);
-  const isSeller = userRole === UserRole.SELLER;
+  const isItemSellerByItem = Boolean(userId && item.sellerId === userId);
+  const mayBeSellerWithoutItemOwnerField =
+    userRole === UserRole.SELLER && !item.sellerId;
   const { data: fetchedPayment } = useItemPayment(
     itemId,
-    (isWinner || isSeller) && isAuctionOver,
+    isAuctionOver &&
+      (isWinner || isItemSellerByItem || mayBeSellerWithoutItemOwnerField),
   );
   const payment = fetchedPayment ?? item.payment ?? null;
+  const paymentSellerId =
+    fetchedPayment?.sellerId ?? item.payment?.sellerId ?? null;
+  const isItemSeller = Boolean(
+    isItemSellerByItem || (userId && paymentSellerId === userId),
+  );
   const paymentStatus = payment?.status?.toUpperCase() ?? null;
   const isPaid = paymentStatus === PaymentStatus.COMPLETED;
   const isRefunded =
@@ -83,7 +91,7 @@ export function PublicItemInfo({
   const showPayNow = isWinner && isAuctionOver && !isPaid && !isRefunded;
   const deliveryLabel = getDeliveryStatusLabel(payment?.deliveryStatus);
   const showSellerShipping =
-    isSeller && isAuctionOver && (isPaid || isRefunded) && payment;
+    isItemSeller && isAuctionOver && (isPaid || isRefunded) && payment !== null;
   const showBuyerDelivery =
     isWinner &&
     isAuctionOver &&
@@ -225,7 +233,7 @@ export function PublicItemInfo({
 
       {isAuthPending ? (
         <PlaceBidPulse />
-      ) : showSellerShipping ? (
+      ) : showSellerShipping && payment ? (
         <div className="mt-auto">
           <ItemShippingPanel
             itemId={itemId}
