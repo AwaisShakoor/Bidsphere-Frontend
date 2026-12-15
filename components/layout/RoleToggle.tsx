@@ -79,7 +79,7 @@ export function RoleToggle({ role, className }: RoleToggleProps) {
                   );
                 }}
                 className={cn(
-                  "relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors",
+                  "relative z-10 cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors",
                   active
                     ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
