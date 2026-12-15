@@ -10,8 +10,10 @@ import { AuctionTable } from "./AuctionTable";
 import { SellerPayoutsBanner } from "@/components/payouts";
 import { ItemDetail, ItemForm } from "@/components/item";
 import { Button } from "@/components/ui/button";
+import { AuctionStatus } from "@/enums/auctionStatus";
 import { canSellerEditAuction } from "@/lib/constants/auctionStatus";
 import { useAuctions } from "@/services/hooks/AuctionServicesHook";
+import { useAuctionStatusSocket } from "@/services/hooks/useAuctionStatusSocket";
 import type { Auction } from "@/services/types/AuctionServicesTypes";
 import type { Item } from "@/services/types/ItemsServicesTypes";
 
@@ -29,6 +31,18 @@ export function Auction() {
   const [isCreatingItem, setIsCreatingItem] = useState(false);
 
   const { data: auctions = [], isPending, isError, error } = useAuctions();
+
+  const watchIds = auctions
+    .filter((auction) => {
+      const status = auction.status?.toUpperCase();
+      return (
+        status === AuctionStatus.LIVE || status === AuctionStatus.SCHEDULED
+      );
+    })
+    .map((auction) => auction.id);
+  useAuctionStatusSocket(
+    auctionId ? [...new Set([...watchIds, auctionId])] : watchIds,
+  );
 
   const showAuctionForm = isCreating || editingAuction !== null;
   const showItemForm = isCreatingItem || editingItem !== null;
