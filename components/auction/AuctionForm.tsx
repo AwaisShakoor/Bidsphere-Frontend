@@ -128,6 +128,7 @@ export function AuctionForm({ auction, onBack }: AuctionFormProps) {
             min={minDatetime}
             disabled={isPending}
             error={errors.startTime}
+            className="cursor-pointer [&::-webkit-calendar-picker-indicator]:cursor-pointer"
             {...register("startTime")}
           />
           <Field
@@ -136,6 +137,7 @@ export function AuctionForm({ auction, onBack }: AuctionFormProps) {
             min={minDatetime}
             disabled={isPending}
             error={errors.endTime}
+            className="cursor-pointer [&::-webkit-calendar-picker-indicator]:cursor-pointer"
             {...register("endTime")}
           />
         </div>

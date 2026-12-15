@@ -19,7 +19,6 @@ import { BidStatus } from "@/enums/bidStatus";
 import { getItemConditionBadgeClass } from "@/enums/itemCondition";
 import { DeliveryStatus } from "@/enums/deliveryStatus";
 import { PaymentStatus } from "@/enums/paymentStatus";
-import { UserRole } from "@/enums/userRole";
 import {
   getDeliveryStatusClass,
   getDeliveryStatusLabel,
@@ -36,7 +35,6 @@ type PublicItemInfoProps = {
   item: PublicItem;
   itemId: string;
   userId: string | null;
-  userRole: UserRole | null;
   isLoggedIn: boolean;
   canBid: boolean;
   isAuthPending: boolean;
@@ -46,7 +44,6 @@ export function PublicItemInfo({
   item,
   itemId,
   userId,
-  userRole,
   isLoggedIn,
   canBid,
   isAuthPending,
@@ -69,20 +66,12 @@ export function PublicItemInfo({
     auctionStatus === AuctionStatus.ENDED ||
     auctionStatus === AuctionStatus.COMPLETED;
   const isWinner = Boolean(userId && item.winnerId === userId);
-  const isItemSellerByItem = Boolean(userId && item.sellerId === userId);
-  const mayBeSellerWithoutItemOwnerField =
-    userRole === UserRole.SELLER && !item.sellerId;
+  const isOwnItem = Boolean(userId && item.seller?.id === userId);
   const { data: fetchedPayment } = useItemPayment(
     itemId,
-    isAuctionOver &&
-      (isWinner || isItemSellerByItem || mayBeSellerWithoutItemOwnerField),
+    isAuctionOver && (isWinner || isOwnItem),
   );
   const payment = fetchedPayment ?? item.payment ?? null;
-  const paymentSellerId =
-    fetchedPayment?.sellerId ?? item.payment?.sellerId ?? null;
-  const isItemSeller = Boolean(
-    isItemSellerByItem || (userId && paymentSellerId === userId),
-  );
   const paymentStatus = payment?.status?.toUpperCase() ?? null;
   const isPaid = paymentStatus === PaymentStatus.COMPLETED;
   const isRefunded =
@@ -91,7 +80,7 @@ export function PublicItemInfo({
   const showPayNow = isWinner && isAuctionOver && !isPaid && !isRefunded;
   const deliveryLabel = getDeliveryStatusLabel(payment?.deliveryStatus);
   const showSellerShipping =
-    isItemSeller && isAuctionOver && (isPaid || isRefunded) && payment !== null;
+    isOwnItem && isAuctionOver && (isPaid || isRefunded) && payment !== null;
   const showBuyerDelivery =
     isWinner &&
     isAuctionOver &&
@@ -104,7 +93,7 @@ export function PublicItemInfo({
 
   function handlePlaceBid(event: FormEvent) {
     event.preventDefault();
-    if (!isLive || isLeadingBidder) return;
+    if (!isLive || isLeadingBidder || isOwnItem) return;
 
     const amount = Number(bidAmount);
     if (!Number.isFinite(amount) || amount <= 0) {
@@ -325,6 +314,15 @@ export function PublicItemInfo({
             <Gavel className="size-4" />
             Log in to bid
           </Button>
+        </div>
+      ) : isLive && canBid && isOwnItem ? (
+        <div className="mt-auto rounded-xl border border-border/80 bg-muted/40 p-4">
+          <p className="text-sm font-medium text-foreground">
+            You can’t bid on your own item
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            This listing belongs to your account, so bidding is disabled here.
+          </p>
         </div>
       ) : isLive && canBid ? (
         <form

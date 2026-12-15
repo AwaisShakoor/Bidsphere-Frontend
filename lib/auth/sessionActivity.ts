@@ -1,6 +1,6 @@
 const KEY = "bidsphere:lastActiveAt";
 
-// TODO: restore to 4 * 60 * 60 * 1000 before shipping
+/** Idle time before the session-resume dialog is shown. */
 export const SESSION_AWAY_MS = 4 * 60 * 60 * 1000;
 
 export function touchSessionActivity() {
