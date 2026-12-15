@@ -41,6 +41,15 @@ export type meResponse = {
   user: User;
 };
 
+export type UpdateRoleRequest = {
+  role: Exclude<UserRole, UserRole.ADMIN>;
+};
+
+export type UpdateRoleResponse = {
+  message: string;
+  user: User;
+};
+
 export type VerifyEmailRequest = {
   email: string;
   otp: string;

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CreditCard, Gavel, LogIn, LogOut, Wallet } from "lucide-react";
+import { RoleToggle } from "@/components/layout/RoleToggle";
 import { NotificationBell } from "@/components/notifications";
 import { Button } from "@/components/ui/button";
 import { PaymentStatus } from "@/enums/paymentStatus";
@@ -164,27 +165,23 @@ export function Navbar() {
             </div>
           ) : user ? (
             <>
+              {!isAdmin ? <RoleToggle role={user.role} /> : null}
               {!isAdmin ? <NotificationBell enabled /> : null}
 
-              <div className="hidden items-center gap-2.5 rounded-lg bg-muted/50 py-1 pr-3 pl-1 ring-1 ring-border/60 sm:flex">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-xs font-semibold text-primary-foreground">
+              <div className="hidden items-center gap-2 rounded-full bg-muted/50 py-1 pr-3 pl-1 ring-1 ring-border/60 sm:flex">
+                <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
                   {user.firstName.charAt(0).toUpperCase()}
                 </span>
-                <div className="pr-0.5 leading-tight">
-                  <p className="text-sm font-medium text-foreground">
-                    {user.firstName}
-                  </p>
-                  <p className="text-[11px] tracking-wide text-muted-foreground uppercase">
-                    {user.role.toLowerCase()}
-                  </p>
-                </div>
+                <p className="max-w-28 truncate text-sm font-medium text-foreground">
+                  {user.firstName}
+                </p>
               </div>
 
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="h-9 gap-1.5 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="h-9 gap-1.5 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
               >
