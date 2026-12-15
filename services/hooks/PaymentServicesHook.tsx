@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { queryClient } from "@/components/providers/queryProvider/queryClient";
@@ -51,40 +50,30 @@ function invalidatePaymentQueries(itemId?: string | null) {
   }
 }
 
-/** On success page: confirm with Stripe (webhook fallback), then refresh payment state. */
-export function usePaymentSuccess(
-  itemId: string | null,
-  sessionId: string | null,
-  enabled: boolean,
-) {
-  const ranForItem = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (!enabled) return;
-
-    if (!itemId || !sessionId) {
-      toast.success("Payment successful", { id: "payment-success" });
-      invalidatePaymentQueries(itemId);
-      return;
-    }
-
-    if (ranForItem.current === itemId) return;
-    ranForItem.current = itemId;
-
-    void (async () => {
+export function useConfirmItemPayment() {
+  return useMutation({
+    mutationFn: async ({
+      itemId,
+      sessionId,
+    }: {
+      itemId: string;
+      sessionId: string;
+    }) => {
       try {
-        await confirmItemPayment(itemId, sessionId);
-        toast.success("Payment successful", { id: "payment-success" });
+        return await confirmItemPayment(itemId, sessionId);
       } catch (error) {
-        const message = getErrorMessage(error);
-        if (message) {
-          toast.error(message, { id: "payment-confirm-error" });
-        }
-      } finally {
-        invalidatePaymentQueries(itemId);
+        throw new Error(getErrorMessage(error) || "Couldn’t confirm payment");
       }
-    })();
-  }, [enabled, itemId, sessionId]);
+    },
+    onSuccess: (payment) => {
+      toast.success("Payment successful", { id: "payment-success" });
+      invalidatePaymentQueries(payment.itemId);
+    },
+    onError: (error: Error, variables) => {
+      toast.error(error.message, { id: "payment-confirm-error" });
+      invalidatePaymentQueries(variables.itemId);
+    },
+  });
 }
 
 export function useShipItem() {

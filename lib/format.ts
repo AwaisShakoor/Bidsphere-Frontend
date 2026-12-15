@@ -9,6 +9,22 @@ export function titleInitial(title: string) {
   return (title.trim().charAt(0) || "?").toUpperCase();
 }
 
+/** Public bid history: "You" for the viewer, otherwise initials (e.g. A.S.). */
+export function formatPublicBidderLabel(
+  bidder: { id: string; firstName: string; lastName: string },
+  viewerId?: string | null,
+) {
+  if (viewerId && bidder.id === viewerId) return "You";
+
+  const first = bidder.firstName.trim().charAt(0);
+  const last = bidder.lastName.trim().charAt(0);
+  if (first && last) {
+    return `${first.toUpperCase()}.${last.toUpperCase()}.`;
+  }
+  if (first) return `${first.toUpperCase()}.`;
+  return "Bidder";
+}
+
 export function formatSnakeCase(value: string) {
   return value
     .trim()

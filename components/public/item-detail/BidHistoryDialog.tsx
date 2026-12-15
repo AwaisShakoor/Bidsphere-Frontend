@@ -5,11 +5,20 @@ import { Button } from "@/components/ui/button";
 import { BidStatus } from "@/enums/bidStatus";
 import { getBidStatusClass } from "@/lib/constants/bidStatus";
 import { useModalLock } from "@/hooks/useModalLock";
-import { formatDate, formatMoney, formatSnakeCase } from "@/lib/format";
+import {
+  formatDate,
+  formatMoney,
+  formatPublicBidderLabel,
+  formatSnakeCase,
+} from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useMe } from "@/services/hooks/AuthServicesHook";
 import type { Bid } from "@/services/types/BidServicesTypes";
 
 export function BidHistoryRows({ bids }: { bids: Bid[] }) {
+  const { data: meData } = useMe();
+  const viewerId = meData?.user?.id ?? null;
+
   return (
     <ul className="divide-y divide-border/70">
       {bids.map((bid) => {
@@ -30,7 +39,7 @@ export function BidHistoryRows({ bids }: { bids: Bid[] }) {
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
                 <p className="truncate text-sm font-medium text-foreground">
-                  {bid.bidder.firstName} {bid.bidder.lastName}
+                  {formatPublicBidderLabel(bid.bidder, viewerId)}
                 </p>
                 <span
                   className={cn(

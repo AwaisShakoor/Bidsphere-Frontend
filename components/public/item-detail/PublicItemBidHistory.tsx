@@ -6,12 +6,15 @@ import { BidHistoryDialog, BidHistoryRows } from "./BidHistoryDialog";
 import { PublicItemBidHistorySkeleton } from "./PublicItemBidHistorySkeleton";
 import { Button } from "@/components/ui/button";
 import { BidStatus } from "@/enums/bidStatus";
-import { formatMoney } from "@/lib/format";
+import { formatMoney, formatPublicBidderLabel } from "@/lib/format";
+import { useMe } from "@/services/hooks/AuthServicesHook";
 import { useItemBids } from "@/services/hooks/BidServicesHook";
 
 export function PublicItemBidHistory({ itemId }: { itemId: string }) {
+  const { data: meData } = useMe();
   const { data: bids = [], isPending, isError, error } = useItemBids(itemId);
   const [open, setOpen] = useState(false);
+  const viewerId = meData?.user?.id ?? null;
   const leadingBid =
     bids.find((bid) => bid.status === BidStatus.ACTIVE) ?? bids[0];
 
@@ -65,7 +68,7 @@ export function PublicItemBidHistory({ itemId }: { itemId: string }) {
                       High bid
                     </p>
                     <p className="truncate text-sm font-medium text-foreground">
-                      {leadingBid.bidder.firstName} {leadingBid.bidder.lastName}
+                      {formatPublicBidderLabel(leadingBid.bidder, viewerId)}
                     </p>
                   </div>
                   <p className="shrink-0 text-lg font-bold text-primary tabular-nums">

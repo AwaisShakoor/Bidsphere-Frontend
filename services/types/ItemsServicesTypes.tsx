@@ -103,6 +103,7 @@ export type ItemResponse = {
 export type PublicItemPayment = {
   id: string;
   status: string;
+  sellerId?: string | null;
   paidAt: string | null;
   paymentDeadline: string;
   deliveryStatus?: string | null;
@@ -121,6 +122,7 @@ export type PublicItem = {
   startingPrice: string;
   reservePrice: string | null;
   currentBid: string | null;
+  sellerId?: string | null;
   winnerId: string | null;
   winner?: ItemWinner | null;
   itemCondition: ItemCondition;
