@@ -66,7 +66,6 @@ export function useConfirmItemPayment() {
       }
     },
     onSuccess: (payment) => {
-      toast.success("Payment successful", { id: "payment-success" });
       invalidatePaymentQueries(payment.itemId);
     },
     onError: (error: Error, variables) => {
