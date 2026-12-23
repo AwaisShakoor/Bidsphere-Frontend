@@ -38,7 +38,7 @@ export function SellerWithdrawForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-md space-y-2 rounded-xl bg-card/90 p-3.5 ring-1 ring-border"
+      className="max-w-md space-y-2 rounded-xl bg-card/90 p-3 ring-1 ring-border"
     >
       <div className="flex items-center justify-between gap-2">
         <label

@@ -8,6 +8,8 @@ import {
   type AuctionStatusPayload,
 } from "@/services/socket/socketClient";
 
+const lastAuctionStatus = new Map<string, string>();
+
 export function useAuctionStatusSocket(auctionIds: string[] = []) {
   const idsKey = [...new Set(auctionIds.filter(Boolean))].sort().join(",");
 
@@ -16,6 +18,9 @@ export function useAuctionStatusSocket(auctionIds: string[] = []) {
     const socket = getSocket();
 
     const onAuctionStatus = (payload: AuctionStatusPayload) => {
+      if (lastAuctionStatus.get(payload.auctionId) === payload.status) return;
+      lastAuctionStatus.set(payload.auctionId, payload.status);
+
       queryClient.invalidateQueries({ queryKey: [CacheKeys.PUBLIC_ITEMS] });
       queryClient.invalidateQueries({ queryKey: [CacheKeys.PUBLIC_ITEM] });
       queryClient.invalidateQueries({ queryKey: [CacheKeys.AUCTIONS] });

@@ -65,18 +65,32 @@ export function ItemForm({
     handleSubmit,
     setValue,
     clearErrors,
-    formState: { errors, isSubmitted },
+    trigger,
+    formState: { errors, isSubmitted, isDirty },
   } = useForm<ItemFormValues>({
     resolver: zodResolver(itemSchema),
     defaultValues: item ? getItemFormValues(item) : itemDefaultValues,
   });
 
   const shippingType = useWatch({ control, name: "shippingType" });
+  const isFlatRate = shippingType === ShippingType.FLAT_RATE;
 
   useEffect(() => {
     setValue("imageCount", imageField.count);
     if (imageField.count >= 1) clearErrors("imageCount");
   }, [imageField.count, setValue, clearErrors]);
+
+  useEffect(() => {
+    if (shippingType === ShippingType.FREE) {
+      setValue("shippingCost", "");
+      clearErrors("shippingCost");
+      return;
+    }
+
+    if (isSubmitted) {
+      void trigger("shippingCost");
+    }
+  }, [shippingType, isSubmitted, setValue, clearErrors, trigger]);
 
   useEffect(() => {
     if (!item?.categoryId || categories.length === 0) return;
@@ -99,6 +113,13 @@ export function ItemForm({
     };
 
     if (isEdit && item) {
+      const imagesChanged =
+        imageField.images.length > 0 || imageField.removeImageIds.length > 0;
+      if (!isDirty && !imagesChanged) {
+        onClose();
+        return;
+      }
+
       updateItem(
         {
           auctionId,
@@ -250,11 +271,12 @@ export function ItemForm({
           </div>
 
           <Field
-            label="Shipping cost (optional)"
+            label={isFlatRate ? "Shipping cost" : "Shipping cost (optional)"}
             type="number"
             step="0.01"
             min="0"
             prefix="$"
+            required={isFlatRate}
             disabled={isFormLocked || shippingType === ShippingType.FREE}
             error={errors.shippingCost}
             {...register("shippingCost")}

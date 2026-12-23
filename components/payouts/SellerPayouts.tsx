@@ -29,25 +29,24 @@ export function SellerPayouts() {
         className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-primary/8 blur-3xl"
       />
 
-      <div className="app-container relative flex flex-col gap-3 py-6 sm:py-8">
-        <Button
-          type="button"
-          variant="ghost"
-          asChild
-          className="h-8 w-fit px-2 text-muted-foreground hover:text-foreground"
-        >
-          <Link href="/dashboard">
-            <ArrowLeft data-icon="inline-start" />
-            Back to dashboard
-          </Link>
-        </Button>
-
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <header className="min-w-0 space-y-0.5">
+      <div className="app-container relative flex flex-col gap-2 pt-3 pb-4 sm:pt-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <header className="min-w-0">
+            <Button
+              type="button"
+              variant="ghost"
+              asChild
+              className="mb-1 h-7 w-fit px-1.5 text-muted-foreground hover:text-foreground"
+            >
+              <Link href="/dashboard">
+                <ArrowLeft data-icon="inline-start" />
+                Back to dashboard
+              </Link>
+            </Button>
             <p className="text-xs font-medium tracking-wide text-primary uppercase">
               Seller
             </p>
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               My payouts
             </h1>
           </header>

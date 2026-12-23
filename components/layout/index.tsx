@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { CreditCard, Gavel, LogIn, LogOut, Wallet } from "lucide-react";
 import { RoleToggle } from "@/components/layout/RoleToggle";
 import { NotificationBell } from "@/components/notifications";
@@ -15,7 +15,6 @@ import { useMyPayments } from "@/services/hooks/PaymentServicesHook";
 
 export function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { data: meData, isPending: isMePending } = useMe();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
   const user = meData?.user;
@@ -35,12 +34,7 @@ export function Navbar() {
   const isRegisterActive = pathname.startsWith("/register");
 
   function handleLogout() {
-    logout(undefined, {
-      onSuccess: () => {
-        router.push("/");
-        router.refresh();
-      },
-    });
+    logout();
   }
 
   return (

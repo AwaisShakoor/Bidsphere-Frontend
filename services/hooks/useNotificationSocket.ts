@@ -9,6 +9,8 @@ import {
   type NotificationNewPayload,
 } from "@/services/socket/socketClient";
 
+const seenNotificationIds = new Set<string>();
+
 export function useNotificationSocket(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
@@ -16,8 +18,15 @@ export function useNotificationSocket(enabled: boolean) {
     const socket = getSocket();
 
     const onNotificationNew = (payload: NotificationNewPayload) => {
+      if (payload.id) {
+        if (seenNotificationIds.has(payload.id)) return;
+        seenNotificationIds.add(payload.id);
+      }
+
       if (!/ending soon/i.test(payload.title)) {
-        toast.success(payload.title);
+        toast.success(payload.title, {
+          id: payload.id || payload.title,
+        });
       }
 
       queryClient.invalidateQueries({

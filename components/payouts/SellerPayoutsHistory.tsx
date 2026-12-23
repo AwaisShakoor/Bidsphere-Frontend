@@ -30,6 +30,7 @@ import {
 import { getPagedItems } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 import { useMyPayouts } from "@/services/hooks/PayoutServicesHook";
+import { SellerPayoutsGuide } from "./SellerPayoutsGuide";
 
 export function SellerPayoutsHistory() {
   const { data: payouts = [], isPending, isError, error } = useMyPayouts();
@@ -160,60 +161,72 @@ export function SellerPayoutsHistory() {
   });
 
   return (
-    <MoneyList
-      loading={isPending}
-      error={
-        isError
-          ? error instanceof Error
-            ? error.message
-            : "Could not load payouts."
-          : null
-      }
-      empty={
-        payouts.length === 0 ? (
-          <EmptyState
-            icon={<Inbox className="size-5" aria-hidden />}
-            title="No payouts yet"
-            description="When buyers pay for your sold items, payouts will show up here."
-            action={
-              <Button type="button" size="sm" asChild>
-                <Link href="/my-auctions">Go to Sell</Link>
-              </Button>
-            }
-          />
-        ) : null
-      }
-      header={
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <MoneyListTabs
-            label="Filter payouts"
-            tabs={PAYOUT_TABS}
-            value={tab}
-            counts={{
-              pending: awaitingPayment.length,
-              to_ship: toShip.length,
-              transfer_pending: transferPending.length,
-              paid: paid.length,
-            }}
-            onChange={(value) => {
-              setSelectedTab(value as PayoutTab);
-              setPage(0);
-            }}
-          />
-          <p className="text-[11px] text-muted-foreground">
-            Amounts are after platform fee
-          </p>
-        </div>
-      }
-      emptyTab={getPayoutTabEmptyMessage(tab)}
-      items={items}
-      footer={
-        <ListPagination
-          page={currentPage}
-          total={list.length}
-          onPageChange={setPage}
+    <div className="flex flex-col gap-2">
+      {!isPending && !isError && payouts.length > 0 ? (
+        <SellerPayoutsGuide
+          payouts={payouts}
+          activeTab={tab}
+          onSelectTab={(value) => {
+            setSelectedTab(value);
+            setPage(0);
+          }}
         />
-      }
-    />
+      ) : null}
+      <MoneyList
+        loading={isPending}
+        error={
+          isError
+            ? error instanceof Error
+              ? error.message
+              : "Could not load payouts."
+            : null
+        }
+        empty={
+          payouts.length === 0 ? (
+            <EmptyState
+              icon={<Inbox className="size-5" aria-hidden />}
+              title="No payouts yet"
+              description="When buyers pay for your sold items, payouts will show up here."
+              action={
+                <Button type="button" size="sm" asChild>
+                  <Link href="/my-auctions">Go to Sell</Link>
+                </Button>
+              }
+            />
+          ) : null
+        }
+        header={
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <MoneyListTabs
+              label="Filter payouts"
+              tabs={PAYOUT_TABS}
+              value={tab}
+              counts={{
+                pending: awaitingPayment.length,
+                to_ship: toShip.length,
+                transfer_pending: transferPending.length,
+                paid: paid.length,
+              }}
+              onChange={(value) => {
+                setSelectedTab(value as PayoutTab);
+                setPage(0);
+              }}
+            />
+            <p className="text-xs text-muted-foreground">
+              Amounts are after platform fee
+            </p>
+          </div>
+        }
+        emptyTab={getPayoutTabEmptyMessage(tab)}
+        items={items}
+        footer={
+          <ListPagination
+            page={currentPage}
+            total={list.length}
+            onPageChange={setPage}
+          />
+        }
+      />
+    </div>
   );
 }

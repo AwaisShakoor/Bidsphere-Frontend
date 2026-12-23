@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/FormField";
 import { Label } from "@/components/ui/label";
@@ -41,7 +40,7 @@ export function AuctionForm({ auction, onBack }: AuctionFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<AuctionFormValues>({
     resolver: zodResolver(auctionSchema),
     defaultValues: auction
@@ -63,6 +62,10 @@ export function AuctionForm({ auction, onBack }: AuctionFormProps) {
 
   function handleUpdateAuction(values: AuctionFormValues) {
     if (!auction) return;
+    if (!isDirty) {
+      onBack();
+      return;
+    }
 
     updateAuction(
       {
