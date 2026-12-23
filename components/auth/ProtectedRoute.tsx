@@ -23,7 +23,7 @@ export function ProtectedRoute({ children, roles }: ProtectedRouteProps) {
     if (isPending) return;
 
     if (isError || !user) {
-      router.push("/login");
+      router.push("/");
       return;
     }
 

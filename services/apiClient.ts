@@ -73,9 +73,7 @@ api.interceptors.response.use(
             path.startsWith("/my-payments") ||
             path.startsWith("/my-payouts");
           if (isProtectedArea) {
-            window.location.assign(
-              new URL("/login", window.location.origin).href,
-            );
+            window.location.assign(new URL("/", window.location.origin).href);
           }
         }
         return Promise.reject(refreshError);

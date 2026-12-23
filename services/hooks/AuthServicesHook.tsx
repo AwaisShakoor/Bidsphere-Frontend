@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { queryClient } from "@/components/providers/queryProvider/queryClient";
 import { CacheKeys } from "@/enums/cacheKeys";
@@ -124,12 +125,15 @@ export function useResetPassword() {
 }
 
 export function useLogout() {
+  const router = useRouter();
+
   return useMutation({
     mutationFn: logoutUser,
     onSuccess: (data) => {
       toast.success(data.message || "Logged out successfully!");
       clearSessionActivity();
       queryClient.clear();
+      router.push("/");
     },
     onError: (error) => {
       toast.error(error.message);

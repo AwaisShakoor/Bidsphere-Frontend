@@ -18,6 +18,7 @@ export function Dashboard() {
   const { data: meData, isPending } = useMe();
   const user = meData?.user;
   const isSeller = user?.role === UserRole.SELLER;
+  const fullName = user ? `${user.firstName} ${user.lastName}`.trim() : "";
 
   return (
     <main className="relative flex-1 overflow-hidden">
@@ -64,13 +65,13 @@ export function Dashboard() {
 
               {isPending ? (
                 <div className="mt-2 space-y-2">
-                  <div className="h-8 w-48 max-w-full animate-pulse rounded bg-muted" />
+                  <div className="h-8 w-64 max-w-full animate-pulse rounded bg-muted" />
                   <div className="h-4 w-72 max-w-full animate-pulse rounded bg-muted" />
                 </div>
               ) : (
                 <>
-                  <h1 className="mt-1 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                    {user?.firstName}
+                  <h1 className="mt-1 truncate text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                    {fullName}
                   </h1>
                   <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {isSeller

@@ -1,10 +1,9 @@
 import {
-  BadgeCheck,
   CheckCircle2,
   CreditCard,
   Gavel,
   LoaderCircle,
-  Lock,
+  PackageCheck,
   ShieldCheck,
   Wallet,
 } from "lucide-react";
@@ -32,25 +31,25 @@ export const PAYOUT_STEPS = [
   },
   {
     title: "Get paid",
-    body: "Payouts land after sales complete — track status anytime.",
+    body: "After delivery is confirmed, your payout is released minus the 5% fee.",
     Icon: Wallet,
   },
 ] as const;
 
 export const PAYOUT_TRUST = [
   {
-    title: "Secure payouts",
-    body: "Bank-grade rails sellers already trust.",
+    title: "Paid to your bank",
+    body: "Money goes to the Stripe payout account you connect on this page.",
     Icon: ShieldCheck,
   },
   {
-    title: "Paid after sale",
-    body: "Funds move when the auction sale is complete.",
-    Icon: BadgeCheck,
+    title: "Released after delivery",
+    body: "Ship the item first. The payout stays held until the buyer confirms delivery.",
+    Icon: PackageCheck,
   },
   {
-    title: "You’re in control",
-    body: "See connection status and finish setup when ready.",
-    Icon: Lock,
+    title: "Withdraw when ready",
+    body: "Once the balance is available, withdraw it to your bank from this page.",
+    Icon: Wallet,
   },
 ] as const;

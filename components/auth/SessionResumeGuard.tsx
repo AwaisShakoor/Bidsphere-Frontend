@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { SessionResumeDialog } from "@/components/auth/SessionResumeDialog";
 import {
   clearSessionActivity,
@@ -11,7 +10,6 @@ import {
 import { useLogout, useMe } from "@/services/hooks/AuthServicesHook";
 
 export function SessionResumeGuard() {
-  const router = useRouter();
   const { data, isSuccess } = useMe();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
   const [open, setOpen] = useState(false);
@@ -54,7 +52,6 @@ export function SessionResumeGuard() {
           onSuccess: () => {
             clearSessionActivity();
             setOpen(false);
-            router.push("/login");
           },
         });
       }}

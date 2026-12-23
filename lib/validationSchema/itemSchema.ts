@@ -80,6 +80,15 @@ export const itemSchema = z
       message: "Must be at least the starting price",
       path: ["reservePrice"],
     },
+  )
+  .refine(
+    (values) =>
+      values.shippingType !== ShippingType.FLAT_RATE ||
+      (values.shippingCost !== "" && Number(values.shippingCost) > 0),
+    {
+      message: "Shipping cost is required for flat rate",
+      path: ["shippingCost"],
+    },
   );
 
 export type ItemFormValues = z.infer<typeof itemSchema>;

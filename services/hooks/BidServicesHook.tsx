@@ -33,9 +33,6 @@ export function usePlaceBid() {
       placeBid(itemId, body),
     onSuccess: (data) => {
       toast.success(data.message || "Bid placed successfully!");
-      queryClient.invalidateQueries({
-        queryKey: [CacheKeys.ITEM_BIDS, data.bid.itemId],
-      });
       queryClient.invalidateQueries({ queryKey: [CacheKeys.MY_BIDS] });
       queryClient.invalidateQueries({
         queryKey: [CacheKeys.PUBLIC_ITEM, data.bid.itemId],
