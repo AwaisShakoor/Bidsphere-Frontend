@@ -7,8 +7,13 @@ import { MarketplaceCard } from "@/components/marketplace/MarketplaceCard";
 import { MarketplaceFilterBar } from "@/components/marketplace/MarketplaceFilterBar";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PublicActiveItemsSkeleton } from "./PublicActiveItemsSkeleton";
+import { WatchingBadge } from "@/components/public/WatchingBadge";
 import { getItemConditionBadgeClass } from "@/enums/itemCondition";
-import { formatDate, formatMoney, formatSnakeCase } from "@/lib/format";
+import {
+  formatDate,
+  formatMoney,
+  formatSnakeCase,
+} from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useCategories } from "@/services/hooks/CategoryServicesHook";
 import { usePublicItems } from "@/services/hooks/ItemServicesHook";
@@ -36,6 +41,7 @@ function ItemCard({ item }: { item: PublicItem }) {
           {formatSnakeCase(item.itemCondition)}
         </span>
       }
+      aside={<WatchingBadge count={item.watching ?? 0} variant="overlay" />}
       footer={
         <>
           <div className="flex items-baseline justify-between gap-2">

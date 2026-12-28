@@ -23,17 +23,23 @@ import {
   getDeliveryStatusClass,
   getDeliveryStatusLabel,
 } from "@/lib/constants/deliveryStatus";
-import { formatDate, formatMoney, formatSnakeCase } from "@/lib/format";
+import {
+  formatDate,
+  formatMoney,
+  formatSnakeCase,
+} from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useItemBids, usePlaceBid } from "@/services/hooks/BidServicesHook";
 import { useItemPayment } from "@/services/hooks/PaymentServicesHook";
 import type { PublicItem } from "@/services/types/ItemsServicesTypes";
 import { ItemShippingPanel } from "@/components/shipping";
+import { WatchingBadge } from "@/components/public/WatchingBadge";
 import { PlaceBidPulse } from "./PublicItemDetailSkeleton";
 
 type PublicItemInfoProps = {
   item: PublicItem;
   itemId: string;
+  watching: number;
   userId: string | null;
   isLoggedIn: boolean;
   canBid: boolean;
@@ -43,6 +49,7 @@ type PublicItemInfoProps = {
 export function PublicItemInfo({
   item,
   itemId,
+  watching,
   userId,
   isLoggedIn,
   canBid,
@@ -138,6 +145,7 @@ export function PublicItemInfo({
               {item.category.name}
             </span>
           ) : null}
+          <WatchingBadge count={watching} />
         </div>
         <TruncatedText
           as="span"

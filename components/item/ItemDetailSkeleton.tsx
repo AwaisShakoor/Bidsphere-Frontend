@@ -17,7 +17,7 @@ export function ItemDetailSkeleton() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, index) => (
+        {Array.from({ length: 7 }).map((_, index) => (
           <div key={index} className="h-20 animate-pulse rounded-xl bg-muted" />
         ))}
       </div>

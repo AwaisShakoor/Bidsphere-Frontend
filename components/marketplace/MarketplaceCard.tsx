@@ -13,6 +13,7 @@ type MarketplaceCardProps = {
   badge: string;
   badgeClassName?: string;
   chip?: ReactNode;
+  aside?: ReactNode;
   footer: ReactNode;
 };
 
@@ -25,6 +26,7 @@ export function MarketplaceCard({
   badge,
   badgeClassName,
   chip,
+  aside,
   footer,
 }: MarketplaceCardProps) {
   return (
@@ -51,12 +53,16 @@ export function MarketplaceCard({
           )}
           <span
             className={cn(
-              "absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-primary px-2 py-1 text-[10px] font-semibold text-primary-foreground uppercase shadow-sm",
+              "absolute top-2 left-2 truncate rounded-md bg-primary px-2 py-1 text-[10px] font-semibold text-primary-foreground uppercase shadow-sm",
+              aside ? "max-w-[calc(100%-6.5rem)]" : "max-w-[calc(100%-1rem)]",
               badgeClassName,
             )}
           >
             {badge}
           </span>
+          {aside ? (
+            <span className="absolute top-2 right-2">{aside}</span>
+          ) : null}
         </div>
 
         <div className="flex flex-1 flex-col gap-2 border-t border-primary/15 bg-linear-to-b from-accent/80 to-card p-3">

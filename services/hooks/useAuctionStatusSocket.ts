@@ -6,7 +6,9 @@ import { CacheKeys } from "@/enums/cacheKeys";
 import {
   getSocket,
   type AuctionStatusPayload,
+  type ItemWatchingPayload,
 } from "@/services/socket/socketClient";
+import type { PublicItem } from "@/services/types/ItemsServicesTypes";
 
 const lastAuctionStatus = new Map<string, string>();
 
@@ -29,13 +31,27 @@ export function useAuctionStatusSocket(auctionIds: string[] = []) {
       });
     };
 
+    const onItemWatching = (payload: ItemWatchingPayload) => {
+      queryClient.setQueryData<PublicItem[]>(
+        [CacheKeys.PUBLIC_ITEMS],
+        (old: PublicItem[] | undefined) =>
+          old?.map((item) =>
+            item.id === payload.itemId
+              ? { ...item, watching: payload.watching }
+              : item,
+          ),
+      );
+    };
+
     for (const auctionId of ids) {
       socket.emit("join", { auctionId });
     }
     socket.on("auction:status", onAuctionStatus);
+    socket.on("item:watching", onItemWatching);
 
     return () => {
       socket.off("auction:status", onAuctionStatus);
+      socket.off("item:watching", onItemWatching);
       for (const auctionId of ids) {
         socket.emit("leave", { auctionId });
       }

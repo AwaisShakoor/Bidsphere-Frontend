@@ -2,12 +2,13 @@ import type { LucideIcon } from "lucide-react";
 import {
   Banknote,
   CircleDollarSign,
+  Eye,
   Gavel,
   Timer,
   Trophy,
   Truck,
 } from "lucide-react";
-import { formatMoney, formatSnakeCase } from "@/lib/format";
+import { formatMoney, formatSnakeCase, formatViewCount } from "@/lib/format";
 import type { Item } from "@/services/types/ItemsServicesTypes";
 
 export type ItemDetailStat = {
@@ -50,6 +51,11 @@ export function getItemDetailStats(item: Item): ItemDetailStat[] {
       value: item.shippingCost
         ? `${formatSnakeCase(item.shippingType)} · ${formatMoney(item.shippingCost)}`
         : formatSnakeCase(item.shippingType),
+    },
+    {
+      icon: Eye,
+      label: "Views",
+      value: formatViewCount(item.viewCount ?? 0),
     },
     {
       icon: Timer,

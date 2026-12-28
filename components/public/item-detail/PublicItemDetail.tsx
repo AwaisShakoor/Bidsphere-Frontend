@@ -17,7 +17,7 @@ import { useAuctionStatusSocket } from "@/services/hooks/useAuctionStatusSocket"
 import { useItemBidSocket } from "@/services/hooks/useItemBidSocket";
 
 export function PublicItemDetail({ itemId }: { itemId: string }) {
-  useItemBidSocket(itemId);
+  const watching = useItemBidSocket(itemId);
   const { data: meData, isPending: isMePending } = useMe();
   const { data: item, isPending, isError, error } = usePublicItem(itemId);
   useAuctionStatusSocket(item?.auction?.id ? [item.auction.id] : []);
@@ -58,6 +58,7 @@ export function PublicItemDetail({ itemId }: { itemId: string }) {
                 <PublicItemInfo
                   item={item}
                   itemId={itemId}
+                  watching={watching}
                   userId={user?.id ?? null}
                   isLoggedIn={Boolean(user)}
                   canBid={canBid}
