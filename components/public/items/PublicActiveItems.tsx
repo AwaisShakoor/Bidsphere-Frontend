@@ -6,6 +6,7 @@ import { FilterEmptyState } from "@/components/marketplace/FilterEmptyState";
 import { MarketplaceCard } from "@/components/marketplace/MarketplaceCard";
 import { MarketplaceFilterBar } from "@/components/marketplace/MarketplaceFilterBar";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { PublicActiveItemsSkeleton } from "./PublicActiveItemsSkeleton";
 import { WatchingBadge } from "@/components/public/WatchingBadge";
 import { getItemConditionBadgeClass } from "@/enums/itemCondition";
@@ -68,7 +69,13 @@ function ItemCard({ item }: { item: PublicItem }) {
 }
 
 export function PublicActiveItems() {
-  const { data: items = [], isPending, isError, error } = usePublicItems();
+  const {
+    data: items = [],
+    isPending,
+    isError,
+    refetch,
+    isFetching,
+  } = usePublicItems();
   useAuctionStatusSocket(items.map((item) => item.auction.id));
   const { data: categoriesData } = useCategories();
   const categories = categoriesData?.data ?? [];
@@ -87,7 +94,16 @@ export function PublicActiveItems() {
 
   if (isPending) return <PublicActiveItemsSkeleton />;
   if (isError)
-    return <p className="text-sm text-destructive">{error.message}</p>;
+    return (
+      <ErrorState
+        title="Couldn't load live items"
+        description="The listings didn't load. Check your connection, then try again."
+        onRetry={() => {
+          void refetch();
+        }}
+        retrying={isFetching}
+      />
+    );
 
   if (items.length === 0) {
     return (
