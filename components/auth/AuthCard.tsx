@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import {
   Card,
   CardContent,
@@ -38,9 +38,12 @@ export function BidSphereCard({
       )}
     >
       <CardHeader className="gap-2 px-8 pt-8 pb-0 text-center">
-        <p className="text-sm font-semibold tracking-[0.18em] text-primary uppercase">
-          BidSphere
-        </p>
+        <Link
+          href="/"
+          className="mx-auto w-fit rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <BrandLogo className="h-12" />
+        </Link>
         <CardTitle className="text-2xl font-semibold tracking-tight">
           {title}
         </CardTitle>

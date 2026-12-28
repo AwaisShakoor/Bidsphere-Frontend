@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CreditCard, Gavel, LogIn, LogOut, Wallet } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { RoleToggle } from "@/components/layout/RoleToggle";
 import { NotificationBell } from "@/components/notifications";
 import { Button } from "@/components/ui/button";
@@ -42,19 +43,9 @@ export function Navbar() {
       <div className="app-container flex h-16 items-center gap-3 sm:gap-4">
         <Link
           href={homeHref}
-          className="group flex shrink-0 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="group flex shrink-0 items-center rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground shadow-sm shadow-primary/25 transition-transform group-hover:scale-[1.03]">
-            B
-          </span>
-          <span className="hidden leading-tight sm:block">
-            <span className="font-heading block text-sm font-semibold tracking-tight text-foreground">
-              BidSphere
-            </span>
-            <span className="block text-[11px] tracking-[0.14em] text-primary uppercase">
-              Marketplace
-            </span>
-          </span>
+          <BrandLogo className="h-9 transition-transform group-hover:scale-[1.03] sm:h-11" />
         </Link>
 
         <div className="min-w-0 flex-1" />

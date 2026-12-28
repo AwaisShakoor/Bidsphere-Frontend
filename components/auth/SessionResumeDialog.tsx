@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { useModalLock } from "@/hooks/useModalLock";
 
@@ -36,9 +37,7 @@ export function SessionResumeDialog({
 
         <div className="relative space-y-5 px-6 pt-6 pb-5">
           <div className="space-y-2 text-center">
-            <p className="text-xs font-medium tracking-wide text-primary uppercase">
-              BidSphere
-            </p>
+            <BrandLogo className="mx-auto h-10" />
             <h2
               id="session-resume-title"
               className="font-heading text-2xl font-semibold tracking-tight text-foreground"
