@@ -2,12 +2,12 @@ import { ImageIcon, Trophy } from "lucide-react";
 import type { DataTableColumn } from "@/components/ui/DataTable";
 import { ActionsCell } from "@/components/ui/ActionsCell";
 import { TruncatedText } from "@/components/ui/TruncatedText";
-import { formatMoney, formatSnakeCase } from "@/lib/format";
+import { formatMoney, formatSnakeCase, formatViewCount } from "@/lib/format";
 import { getPrimaryImage } from "@/lib/getPrimaryImage";
 import type { Item } from "@/services/types/ItemsServicesTypes";
 
 export const ITEM_TABLE_GRID =
-  "grid-cols-[2.5rem_minmax(0,1.6fr)_7rem_minmax(6rem,0.9fr)_minmax(7rem,1fr)_minmax(7rem,1fr)_5.5rem]";
+  "grid-cols-[2.5rem_minmax(0,1.6fr)_7rem_minmax(6rem,0.9fr)_minmax(7rem,1fr)_5.5rem_minmax(7rem,1fr)_5.5rem]";
 
 type ItemTableColumnOptions = {
   isDeleting: boolean;
@@ -87,6 +87,15 @@ export function getItemTableColumns({
         <p className="text-sm text-muted-foreground">
           {formatSnakeCase(item.shippingType)}
           {item.shippingCost ? ` · ${formatMoney(item.shippingCost)}` : ""}
+        </p>
+      ),
+    },
+    {
+      accessorKey: "viewCount",
+      header: "Views",
+      cell: (item) => (
+        <p className="text-sm text-muted-foreground">
+          {formatViewCount(item.viewCount ?? 0)}
         </p>
       ),
     },
