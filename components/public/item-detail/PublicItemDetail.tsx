@@ -9,6 +9,7 @@ import { PublicItemDetailSkeleton } from "./PublicItemDetailSkeleton";
 import { PublicItemGallery } from "./PublicItemGallery";
 import { PublicItemInfo } from "./PublicItemInfo";
 import { Button } from "@/components/ui/button";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { UserRole } from "@/enums/userRole";
 import { getAuthRedirectPath } from "@/lib/auth/routes";
 import { useMe } from "@/services/hooks/AuthServicesHook";
@@ -17,9 +18,15 @@ import { useAuctionStatusSocket } from "@/services/hooks/useAuctionStatusSocket"
 import { useItemBidSocket } from "@/services/hooks/useItemBidSocket";
 
 export function PublicItemDetail({ itemId }: { itemId: string }) {
-  useItemBidSocket(itemId);
+  const watching = useItemBidSocket(itemId);
   const { data: meData, isPending: isMePending } = useMe();
-  const { data: item, isPending, isError, error } = usePublicItem(itemId);
+  const {
+    data: item,
+    isPending,
+    isError,
+    refetch,
+    isFetching,
+  } = usePublicItem(itemId);
   useAuctionStatusSocket(item?.auction?.id ? [item.auction.id] : []);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const user = meData?.user;
@@ -49,7 +56,14 @@ export function PublicItemDetail({ itemId }: { itemId: string }) {
         {isPending ? (
           <PublicItemDetailSkeleton />
         ) : isError ? (
-          <p className="text-sm text-destructive">{error.message}</p>
+          <ErrorState
+            title="Couldn't load this item"
+            description="The item details didn't load. Check your connection, then try again."
+            onRetry={() => {
+              void refetch();
+            }}
+            retrying={isFetching}
+          />
         ) : !item ? null : (
           <>
             <section className="overflow-hidden rounded-2xl bg-card shadow-md shadow-primary/10 ring-1 ring-primary/20">
@@ -58,6 +72,7 @@ export function PublicItemDetail({ itemId }: { itemId: string }) {
                 <PublicItemInfo
                   item={item}
                   itemId={itemId}
+                  watching={watching}
                   userId={user?.id ?? null}
                   isLoggedIn={Boolean(user)}
                   canBid={canBid}

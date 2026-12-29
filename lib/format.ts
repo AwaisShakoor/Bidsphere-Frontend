@@ -25,6 +25,11 @@ export function formatPublicBidderLabel(
   return "Bidder";
 }
 
+export function formatViewCount(count: number) {
+  const views = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+  return `${views} ${views === 1 ? "view" : "views"}`;
+}
+
 export function formatSnakeCase(value: string) {
   return value
     .trim()

@@ -7,7 +7,6 @@ export type Auction = {
   endTime: string;
   status: string;
   rejectionReason: string | null;
-  viewCount: number;
   createdAt: string;
   updatedAt: string;
 };

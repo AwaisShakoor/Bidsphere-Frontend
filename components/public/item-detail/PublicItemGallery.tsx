@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { PublicItem } from "@/services/types/ItemsServicesTypes";
 
 type PublicItemGalleryProps = {
@@ -99,20 +100,21 @@ export function PublicItemGallery({ item, onPreview }: PublicItemGalleryProps) {
                   key={image.id}
                   type="button"
                   onClick={() => setActiveImageId(image.id)}
-                  className={`relative size-16 shrink-0 overflow-hidden rounded-lg ring-2 transition-all ${
+                  className={cn(
+                    "relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-lg ring-2 transition-all",
                     selected
                       ? "ring-primary"
-                      : "ring-transparent hover:ring-primary/35"
-                  }`}
-                  aria-label={`Show photo ${index + 1}`}
+                      : "ring-transparent hover:ring-primary/35",
+                  )}
+                  aria-label={"Show photo " + (index + 1)}
                   aria-pressed={selected}
                 >
                   <Image
                     src={image.url}
-                    alt={`${item.title} photo ${index + 1}`}
+                    alt={(item.title || "Item") + " photo " + (index + 1)}
                     fill
                     sizes="64px"
-                    className="object-cover"
+                    className="cursor-pointer object-cover"
                   />
                 </button>
               );

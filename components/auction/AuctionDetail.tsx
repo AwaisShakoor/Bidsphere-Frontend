@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Pencil, Plus, RefreshCw, Send } from "lucide-react";
+import { ArrowLeft, Eye, Pencil, Plus, RefreshCw, Send } from "lucide-react";
 import { AuctionDetailSkeleton } from "@/components/auction/AuctionDetailSkeleton";
 import { ItemTable } from "@/components/item";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ import {
   canSellerManageAuctionItems,
   getAuctionStatusClass,
 } from "@/lib/constants/auctionStatus";
-import { formatDate, formatSnakeCase } from "@/lib/format";
+import { formatDate, formatSnakeCase, formatViewCount } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
   useAuction,
@@ -62,6 +62,10 @@ export function AuctionDetail({
   const isResubmit = isRejected || isNoSale;
   const canManageItems = canSellerManageAuctionItems(status);
   const canSubmit = canManageItems;
+  const totalViews = items.reduce(
+    (sum, item) => sum + (item.viewCount ?? 0),
+    0,
+  );
 
   return (
     <main className="relative flex-1 overflow-hidden">
@@ -186,7 +190,7 @@ export function AuctionDetail({
                 </p>
               ) : null}
 
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl bg-muted/50 px-4 py-3">
                   <p className="text-xs tracking-wide text-muted-foreground uppercase">
                     Starts
@@ -201,6 +205,18 @@ export function AuctionDetail({
                   </p>
                   <p className="mt-1 text-sm font-medium text-foreground">
                     {formatDate(auction.endTime)}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-muted/50 px-4 py-3">
+                  <p className="text-xs tracking-wide text-muted-foreground uppercase">
+                    Total views
+                  </p>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+                    <Eye
+                      className="size-3.5 shrink-0 text-primary"
+                      aria-hidden
+                    />
+                    {isItemsPending ? "—" : formatViewCount(totalViews)}
                   </p>
                 </div>
               </div>

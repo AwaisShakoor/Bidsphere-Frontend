@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { queryClient } from "@/components/providers/queryProvider/queryClient";
 import { CacheKeys } from "@/enums/cacheKeys";
 import {
   getSocket,
   type BidUpdatedPayload,
+  type ItemWatchingPayload,
 } from "@/services/socket/socketClient";
 import type { PublicItem } from "@/services/types/ItemsServicesTypes";
 
 export function useItemBidSocket(itemId: string | null) {
+  const [watching, setWatching] = useState(0);
+
   useEffect(() => {
     if (!itemId) return;
 
@@ -29,12 +32,21 @@ export function useItemBidSocket(itemId: string | null) {
       });
     };
 
-    socket.emit("join", { itemId });
+    const onItemWatching = (payload: ItemWatchingPayload) => {
+      if (payload.itemId !== itemId) return;
+      setWatching(payload.watching);
+    };
+
     socket.on("bid:updated", onBidUpdated);
+    socket.on("item:watching", onItemWatching);
+    socket.emit("join", { itemId });
 
     return () => {
       socket.off("bid:updated", onBidUpdated);
+      socket.off("item:watching", onItemWatching);
       socket.emit("leave", { itemId });
     };
   }, [itemId]);
+
+  return watching;
 }

@@ -128,6 +128,8 @@ export type PublicItem = {
   shippingType: ShippingType;
   shippingCost: string | null;
   shippingEstimatedDays: number | null;
+  viewCount: number;
+  watching?: number;
   category: Category;
   images: Pick<ItemImage, "id" | "url">[];
   auction: Pick<Auction, "id" | "title" | "status" | "startTime" | "endTime">;

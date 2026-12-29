@@ -6,6 +6,11 @@ export type BidUpdatedPayload = {
   bidId: string;
 };
 
+export type ItemWatchingPayload = {
+  itemId: string;
+  watching: number;
+};
+
 export type AuctionStatusPayload = {
   auctionId: string;
   status: string;
